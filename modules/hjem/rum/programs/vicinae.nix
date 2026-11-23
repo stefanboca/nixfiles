@@ -5,10 +5,11 @@
   ...
 }: let
   inherit (lib.meta) getExe;
-  inherit (lib.modules) mkForce mkIf;
+  inherit (lib.modules) mkIf;
   inherit (lib.options) mkEnableOption mkOption mkPackageOption;
 
   json = pkgs.formats.json {};
+  cfgFile = json.generate "vicinae-settings.json" cfg.settings;
 
   cfg = config.rum.programs.vicinae;
 in {
@@ -32,20 +33,16 @@ in {
       after = ["graphical-session.target"];
       partOf = ["graphical-session.target"];
       wantedBy = ["graphical-session.target"];
-      restartTriggers = mkIf (cfg.settings != {}) [config.xdg.config.files."vicinae/settings.json".source];
+      restartTriggers = mkIf (cfg.settings != {}) [cfgFile];
 
-      # unset nix-generated path
-      environment.PATH = mkForce null;
+      enableDefaultPath = false;
+
+      environment.VICINAE_OVERRIDES = cfgFile;
 
       serviceConfig = {
         ExecStart = "${getExe cfg.package} server";
         Restart = "on-failure";
       };
-    };
-
-    xdg.config.files."vicinae/settings.json" = mkIf (cfg.settings != {}) {
-      generator = json.generate "vicinae-settings.json";
-      value = cfg.settings;
     };
   };
 }

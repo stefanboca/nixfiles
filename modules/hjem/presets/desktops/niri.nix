@@ -325,30 +325,11 @@ in {
           };
         };
         providers = {
-          # keep-sorted start block=yes
-          "@knoopx/store.vicinae.nix" = {
-            preferences = {
-              homeManagerOptionsUrl = "https://home-manager-options.extranix.com/data/options-master.json";
-              searchUrl = "https://search.nixos.org/backend/latest-53-nixos-unstable/_search";
-            };
-            entrypoints = {
-              flake-packages.enabled = false;
-              home-manager-options.enabled = false;
-              options.alias = "nos";
-              packages.alias = "nps";
-            };
-          };
           applications.preferences.launchPrefix = "niri msg action spawn --";
-          calculator.preferences.backend = "numen";
           core.entrypoints = {
             settings.enabled = true;
             sponsor.enabled = false;
           };
-          developer.enabled = false;
-          raycast-compat.enabled = false;
-          system.entrypoints.browse-apps.enabled = true;
-          theme.enabled = false;
-          wm.enabled = false;
           # keep-sorted end
         };
       };
