@@ -68,7 +68,7 @@
         program = getExe vm.config.system.build.vm;
         meta = {
           description = "start a vm";
-          nixosConfiguration = vm;
+          passthru.nixosConfiguration = vm;
         };
       };
     });
