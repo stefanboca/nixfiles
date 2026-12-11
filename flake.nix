@@ -1,31 +1,30 @@
 {
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
-    treefmt-nix.url = "github:numtide/treefmt-nix";
-    treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    secrets.url = "git+https://github.com/stefanboca/nixfiles-secrets";
-
-    disko.url = "github:nix-community/disko";
-    disko.inputs.nixpkgs.follows = "nixpkgs";
-
-    sops-nix.url = "github:Mic92/sops-nix";
-    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
-
-    nix-index-database.url = "github:nix-community/nix-index-database";
-    nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
-
-    niri = {
-      url = "github:niri-wm/niri";
+    # keep-sorted start block=yes newline_separated=yes
+    catppuccin = {
+      url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    xwayland-satellite = {
-      url = "github:Supreeeme/xwayland-satellite";
-      inputs.rust-overlay.follows = "";
+
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia-shell.url = "github:noctalia-dev/noctalia-shell";
-    noctalia-shell.inputs.nixpkgs.follows = "nixpkgs";
+
+    fenix = {
+      url = "github:nix-community/fenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    firefox-nightly = {
+      url = "github:nix-community/flake-firefox-nightly";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-compat.follows = "";
+      };
+    };
 
     ghostty = {
       url = "github:ghostty-org/ghostty/tip";
@@ -36,32 +35,11 @@
       };
     };
 
-    zed-editor = {
-      url = "github:zed-industries/zed?ref=v1.2.x";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    catppuccin.url = "github:catppuccin/nix";
-    catppuccin.inputs.nixpkgs.follows = "nixpkgs";
-
-    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
-    spicetify-nix.flake = false;
-
-    fenix.url = "github:nix-community/fenix";
-    fenix.inputs.nixpkgs.follows = "nixpkgs";
-
-    firefox-nightly = {
-      url = "github:nix-community/flake-firefox-nightly";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-compat.follows = "";
-      };
-    };
-
     hjem = {
       url = "github:feel-co/hjem";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     hjem-rum = {
       url = "github:snugnug/hjem-rum";
       inputs = {
@@ -69,6 +47,25 @@
         hjem.follows = "hjem";
       };
     };
+
+    niri = {
+      url = "github:niri-wm/niri";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nixos-hardware.url = "github:NixOS/nixos-hardware";
+
+    noctalia-shell = {
+      url = "github:noctalia-dev/noctalia-shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    secrets.url = "git+https://github.com/stefanboca/nixfiles-secrets";
 
     snv = {
       url = "github:stefanboca/nvim";
@@ -79,6 +76,31 @@
       };
     };
 
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      flake = false;
+    };
+
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    xwayland-satellite = {
+      url = "github:Supreeeme/xwayland-satellite";
+      inputs.rust-overlay.follows = "";
+    };
+
+    zed-editor = {
+      url = "github:zed-industries/zed?ref=v1.2.x";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     zotero-server-nix = {
       url = "git+https://forgejo.cauchy.local/stefanboca/zotero-server-nix.git";
       inputs = {
@@ -86,6 +108,7 @@
         treefmt-nix.follows = "treefmt-nix";
       };
     };
+    # keep-sorted end
   };
 
   outputs = {
