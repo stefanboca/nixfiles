@@ -5,10 +5,11 @@
   ...
 }: let
   inherit (builtins) readFile;
+  inherit (lib.attrsets) genAttrs;
   inherit (lib.meta) getExe getExe';
   inherit (lib.modules) mkIf;
-  inherit (lib.strings) trim;
   inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib.strings) trim;
   inherit (lib.types) singleLineStr path;
 
   signingKey = trim (readFile cfg.signingKeyFile);
@@ -19,11 +20,6 @@
       awk '{print $1}' |
       xargs -I {} jj --repository "$JJ_WORKSPACE_ROOT" git push --remote {} $@
   '';
-
-  tangledHelper = [
-    ""
-    "${getExe pkgs.tg} auth git-credential"
-  ];
 
   cfg = config.presets.programs.vcs;
 in {
@@ -94,16 +90,18 @@ in {
           commit.gpgSign = true;
           tag.gpgSign = true;
 
-          credential = {
-            helper = [
-              ""
-              (getExe' config.rum.programs.git.package "git-credential-libsecret")
-              (getExe pkgs.git-credential-oauth)
-            ];
-
-            "https://*.tangled.org".helper = tangledHelper;
-            "https://*.*.tangled.org".helper = tangledHelper;
-          };
+          credential =
+            {
+              helper = [
+                ""
+                (getExe' config.rum.programs.git.package "git-credential-libsecret")
+                (getExe pkgs.git-credential-oauth)
+              ];
+            }
+            // genAttrs [
+              "https://*.tangled.sh"
+              "https://*.*.tangled.org" # TODO: remove this once not needed anymore
+            ] (_: {helper = ["" "${getExe pkgs.tg} auth git-credential"];});
 
           filter.lfs = {
             required = true;
