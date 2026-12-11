@@ -96,11 +96,6 @@
       inputs.rust-overlay.follows = "";
     };
 
-    zed-editor = {
-      url = "github:zed-industries/zed?ref=v1.2.x";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     zotero-server-nix = {
       url = "git+https://forgejo.cauchy.local/stefanboca/zotero-server-nix.git";
       inputs = {

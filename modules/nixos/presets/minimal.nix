@@ -61,7 +61,7 @@ in {
     };
 
     nixpkgs = {
-      overlays = removeAttrs self.overlays ["zed-editor"] |> attrValues;
+      overlays = self.overlays |> attrValues;
       config = {
         allowUnfree = true;
         nvidia.acceptLicense = true;

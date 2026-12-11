@@ -9,15 +9,6 @@ inputs: {
     spicePkgs = import (inputs.spicetify-nix + "/pkgs") final;
   };
 
-  zed-editor = final: prev: {
-    zed-editor = (inputs.zed-editor.overlays.default final prev).zed-editor.overrideAttrs (oldAttrs: {
-      env = (oldAttrs.env or {}) // {LK_CUSTOM_WEBRTC = final.livekit-libwebrtc;};
-      cargoArtifacts = oldAttrs.cargoArtifacts.overrideAttrs (oldAttrs': {
-        env = (oldAttrs'.env or {}) // {LK_CUSTOM_WEBRTC = final.livekit-libwebrtc;};
-      });
-    });
-  };
-
   # keep-sorted start
   blink-cmp = inputs.snv.inputs.blink-cmp.overlays.default;
   blink-lib = inputs.snv.inputs.blink-lib.overlays.default;
