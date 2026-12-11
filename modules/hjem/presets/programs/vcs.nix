@@ -20,6 +20,11 @@
       xargs -I {} jj --repository "$JJ_WORKSPACE_ROOT" git push --remote {} $@
   '';
 
+  tangledHelper = [
+    ""
+    "${getExe pkgs.tg} auth git-credential"
+  ];
+
   cfg = config.presets.programs.vcs;
 in {
   options.presets.programs.vcs = {
@@ -43,6 +48,7 @@ in {
   config = mkIf cfg.enable {
     packages = with pkgs; [
       difftastic
+      tg
       git-lfs
       meld
       mergiraf
@@ -88,10 +94,16 @@ in {
           commit.gpgSign = true;
           tag.gpgSign = true;
 
-          credential.helper = [
-            (getExe' config.rum.programs.git.package "git-credential-libsecret")
-            (getExe pkgs.git-credential-oauth)
-          ];
+          credential = {
+            helper = [
+              ""
+              (getExe' config.rum.programs.git.package "git-credential-libsecret")
+              (getExe pkgs.git-credential-oauth)
+            ];
+
+            "https://*.tangled.org".helper = tangledHelper;
+            "https://*.*.tangled.org".helper = tangledHelper;
+          };
 
           filter.lfs = {
             required = true;
