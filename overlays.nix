@@ -1,25 +1,25 @@
-inputs: {
+self: {
   default = final: _prev: import ./pkgs final;
 
   firefox-nightly = final: prev: {
-    inherit (inputs.firefox-nightly.overlays.default final prev) firefox-beta-bin firefox-devedition-bin firefox-esr-bin firefox-nightly-bin;
+    inherit (self.inputs.firefox-nightly.overlays.default final prev) firefox-beta-bin firefox-devedition-bin firefox-esr-bin firefox-nightly-bin;
   };
 
   spicetify = final: _prev: {
-    spicePkgs = import (inputs.spicetify-nix + "/pkgs") final;
+    spicePkgs = import (self.inputs.spicetify-nix + "/pkgs") final;
   };
 
   # keep-sorted start
-  blink-cmp = inputs.snv.inputs.blink-cmp.overlays.default;
-  blink-lib = inputs.snv.inputs.blink-lib.overlays.default;
-  blink-pairs = inputs.snv.inputs.blink-pairs.overlays.default;
-  fenix = inputs.fenix.overlays.default;
-  ghostty = inputs.ghostty.overlays.default;
-  neovim-nightly = inputs.snv.overlays.neovim-nightly;
-  niri = inputs.niri.overlays.default;
-  noctalia-shell = inputs.noctalia-shell.overlays.default;
-  snv = inputs.snv.overlays.default;
-  xwayland-satellite = inputs.xwayland-satellite.overlays.default;
-  zotero-server-nix = inputs.zotero-server-nix.overlays.default;
+  blink-cmp = self.inputs.snv.inputs.blink-cmp.overlays.default;
+  blink-lib = self.inputs.snv.inputs.blink-lib.overlays.default;
+  blink-pairs = self.inputs.snv.inputs.blink-pairs.overlays.default;
+  fenix = self.inputs.fenix.overlays.default;
+  ghostty = self.inputs.ghostty.overlays.default;
+  neovim-nightly = self.inputs.snv.overlays.neovim-nightly;
+  niri = self.inputs.niri.overlays.default;
+  noctalia-shell = self.inputs.noctalia-shell.overlays.default;
+  snv = self.inputs.snv.overlays.default;
+  xwayland-satellite = self.inputs.xwayland-satellite.overlays.default;
+  zotero-server-nix = self.inputs.zotero-server-nix.overlays.default;
   # keep-sorted end
 }

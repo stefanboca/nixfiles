@@ -32,7 +32,8 @@
 
     kernel = {
       sysctl = {
-        "vm.swappiness" = 60; # 60 is the default, but override tuned
+        # 60 is the default, but tuned overrides it
+        "vm.swappiness" = 60;
       };
       sysfs = {
         devices.system.cpu.intel_pstate.hwp_dynamic_boost = 1;
@@ -53,9 +54,7 @@
       open = true;
       powerManagement.enable = true;
       powerManagement.finegrained = true;
-
       nvidiaSettings = false;
-
       prime = {
         offload = {
           enable = true;
@@ -64,7 +63,6 @@
         intelBusId = "PCI:0:2:0";
         nvidiaBusId = "PCI:1:0:0";
       };
-
       package = config.boot.kernelPackages.nvidiaPackages.latest;
     };
   };
@@ -74,6 +72,7 @@
   systemd.sleep.settings.Sleep = {
     MemorySleepMode = "deep";
   };
+
   services = {
     # keep-sorted start block=yes
     hardware.bolt.enable = true;

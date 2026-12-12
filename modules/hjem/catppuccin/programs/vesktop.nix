@@ -17,7 +17,7 @@ in {
     accentSupport = true;
   };
 
-  config.rum.programs.vesktop = mkIf (cfg.enable && config.rum.programs.vesktop.enable) {
+  config.programs.vesktop = mkIf (cfg.enable && config.programs.vesktop.enable) {
     vencord = {
       settings.enabledThemes = ["${themeName}.css"];
       themes."${themeName}" = pkgs.writeText "themeName.css" ''

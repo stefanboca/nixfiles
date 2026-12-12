@@ -15,8 +15,6 @@ in {
   };
 
   config = mkIf cfg.enable {
-    presets.mime.enable = true;
-
     environment.systemPackages = [pkgs.brightnessctl pkgs.dconf-editor];
 
     hardware = {
@@ -66,5 +64,20 @@ in {
       ];
       xserver.xkb.options = "terminate:ctrl_alt_bksp,caps:ctrl_modifier,grp:menu_toggle";
     };
+
+    security.pam.loginLimits = [
+      {
+        domain = "@audio";
+        item = "memlock";
+        type = "-";
+        value = "unlimited";
+      }
+      {
+        domain = "@audio";
+        item = "rtprio";
+        type = "-";
+        value = "99";
+      }
+    ];
   };
 }

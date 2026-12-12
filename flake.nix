@@ -58,6 +58,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-secrets = {
+      url = "github:unnamed-systems/nix-secrets";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nixos-hardware.url = "github:NixOS/nixos-hardware";
 
     noctalia-shell = {
@@ -65,7 +70,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    secrets.url = "git+https://github.com/stefanboca/nixfiles-secrets";
+    secrets = {
+      url = "git+https://github.com/stefanboca/nixfiles-secrets";
+      flake = false;
+    };
 
     snv = {
       url = "github:stefanboca/nvim";
@@ -74,11 +82,6 @@
         fenix.follows = "fenix";
         treefmt-nix.follows = "";
       };
-    };
-
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     spicetify-nix = {
@@ -111,7 +114,7 @@
     nixpkgs,
     treefmt-nix,
     ...
-  } @ inputs: let
+  }: let
     inherit (builtins) attrValues;
     inherit (nixpkgs) lib;
     inherit (lib.attrsets) filterAttrs genAttrs mapAttrs' nameValuePair;
@@ -126,12 +129,12 @@
       });
     treefmtFor = forAllSystems (system: treefmt-nix.lib.evalModule nixpkgsFor.${system} ./treefmt.nix);
   in {
-    nixosConfigurations = import ./hosts {inherit inputs lib self;};
+    nixosConfigurations = import ./hosts {inherit lib self;};
     hjemModules = import ./modules/hjem;
     nixosModules = import ./modules/nixos;
 
     packages = forAllSystems (system: import ./pkgs nixpkgsFor.${system});
-    overlays = import ./overlays.nix inputs;
+    overlays = import ./overlays.nix self;
 
     devShells = forAllSystems (system: import ./dev-shells.nix nixpkgsFor.${system});
     templates = import ./templates;

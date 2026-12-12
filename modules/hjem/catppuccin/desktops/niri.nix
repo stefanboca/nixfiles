@@ -40,11 +40,8 @@ in {
   options.catppuccin.desktops.niri = mkCatppuccinOption {name = "niri";};
 
   config = mkIf (cfg.enable && config.rum.desktops.niri.enable) {
-    rum.desktops.niri.config =
-      mkBefore
-      # kdl
-      ''
-        include "${niriConfigFile}"
-      '';
+    rum.desktops.niri.config = mkBefore ''
+      include "${niriConfigFile}"
+    '';
   };
 }

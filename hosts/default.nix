@@ -1,31 +1,26 @@
 {
-  inputs,
   lib,
   self,
 }: {
   frobenius = lib.nixosSystem {
-    specialArgs = {inherit inputs self;};
+    specialArgs = {inherit self;};
     modules = [
       ./frobenius
-      self.nixosModules.catppuccin
-      self.nixosModules.extensions
-      self.nixosModules.presets
-      inputs.secrets.nixosModules.common
-      inputs.secrets.nixosModules.laptop
+      self.nixosModules.user-stefan
 
-      inputs.disko.nixosModules.disko
-      inputs.hjem.nixosModules.default
-      inputs.sops-nix.nixosModules.sops
+      self.inputs.nix-secrets.nixosModules.default
+      self.inputs.disko.nixosModules.disko
+      self.inputs.hjem.nixosModules.default
 
-      inputs.nixos-hardware.nixosModules.asus-battery
-      inputs.nixos-hardware.nixosModules.common-cpu-intel
-      inputs.nixos-hardware.nixosModules.common-gpu-nvidia
-      inputs.nixos-hardware.nixosModules.common-pc-ssd
+      self.inputs.nixos-hardware.nixosModules.asus-battery
+      self.inputs.nixos-hardware.nixosModules.common-cpu-intel
+      self.inputs.nixos-hardware.nixosModules.common-gpu-nvidia
+      self.inputs.nixos-hardware.nixosModules.common-pc-ssd
     ];
   };
 
   vm = lib.nixosSystem {
-    specialArgs = {inherit inputs self;};
+    specialArgs = {inherit self;};
     modules = [./vm];
   };
 }

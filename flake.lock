@@ -430,6 +430,26 @@
         "type": "github"
       }
     },
+    "nix-secrets": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797076625,
+        "narHash": "sha256-YumIUEJJL8HdEde8go+ppNfDMTGF81KX4ICipBzhLKU=",
+        "owner": "unnamed-systems",
+        "repo": "nix-secrets",
+        "rev": "967083eef3f470a8588d7ae9823ffd201c7fb280",
+        "type": "github"
+      },
+      "original": {
+        "owner": "unnamed-systems",
+        "repo": "nix-secrets",
+        "type": "github"
+      }
+    },
     "nixos-hardware": {
       "inputs": {
         "nixpkgs": "nixpkgs"
@@ -536,12 +556,12 @@
         "hjem-rum": "hjem-rum",
         "niri": "niri",
         "nix-index-database": "nix-index-database",
+        "nix-secrets": "nix-secrets",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
         "noctalia-shell": "noctalia-shell",
         "secrets": "secrets",
         "snv": "snv",
-        "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
         "treefmt-nix": "treefmt-nix",
         "xwayland-satellite": "xwayland-satellite",
@@ -567,11 +587,11 @@
     },
     "secrets": {
       "locked": {
-        "lastModified": 1780167229,
-        "narHash": "sha256-liL6+ySJf01Zd0gd5fWgf8wycSY3E0zgTKJ2mZBSDRA=",
+        "lastModified": 1797113854,
+        "narHash": "sha256-uLBOf4bfha6m3NmowPani4eQOAuEnO8MIJYVscRQdqI=",
         "ref": "refs/heads/main",
-        "rev": "2e2850c5c993d85a08159da66d6d6e7742f5f43e",
-        "revCount": 34,
+        "rev": "5ef454d3ce19599046abd492c8f260d67381b4a6",
+        "revCount": 36,
         "type": "git",
         "url": "https://github.com/stefanboca/nixfiles-secrets"
       },
@@ -610,26 +630,6 @@
       "original": {
         "owner": "stefanboca",
         "repo": "nvim",
-        "type": "github"
-      }
-    },
-    "sops-nix": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796436265,
-        "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
-        "owner": "Mic92",
-        "repo": "sops-nix",
-        "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Mic92",
-        "repo": "sops-nix",
         "type": "github"
       }
     },

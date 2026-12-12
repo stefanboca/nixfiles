@@ -19,8 +19,6 @@ pkgs: {
       ripgrep
       sbctl
       snv
-      sops
-      ssh-to-age
       # keep-sorted end
     ];
 

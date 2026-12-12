@@ -21,7 +21,7 @@
 
   source = config.catppuccin.sources.firefox;
 
-  firefoxCfg = config.rum.programs.firefox;
+  firefoxCfg = config.programs.firefox;
   cfg = config.catppuccin.programs.firefox;
 in {
   options = {
@@ -41,12 +41,12 @@ in {
             }
           );
           default = mapAttrs (_: _: {}) firefoxCfg.profiles;
-          defaultText = "<profiles declared in `rum.programs.firefox.profiles`>";
+          defaultText = "<profiles declared in `programs.firefox.profiles`>";
           description = "Catppuccin settings for Firefox profiles.";
         };
       };
 
-    rum.programs.firefox.profiles = mkOption {
+    programs.firefox.profiles = mkOption {
       type = attrsOf (
         submodule (
           {name, ...}: let
@@ -66,7 +66,7 @@ in {
       acc: name:
         acc
         ++ optional (!(hasAttr name firefoxCfg.profiles))
-        "Firefox profile '${name}' is defined in 'catppuccin.programs.firefox', but not 'rum.programs.firefox'. This will have no effect."
+        "Firefox profile '${name}' is defined in 'catppuccin.programs.firefox', but not 'programs.firefox'. This will have no effect."
     ) [] (attrNames cfg.profiles);
   };
 }

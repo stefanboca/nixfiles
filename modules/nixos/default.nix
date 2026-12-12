@@ -12,5 +12,9 @@
     imports = lib.filesystem.listFilesRecursive ./presets;
     _class = "nixos";
   };
+  user-stefan = {
+    imports = [./users/stefan];
+    _class = "nixos";
+  };
   # keep-sorted end
 }

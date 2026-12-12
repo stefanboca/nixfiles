@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   self,
@@ -55,8 +54,8 @@ in {
       };
 
       registry = {
-        n.flake = inputs.nixpkgs;
-        nixpkgs.flake = inputs.nixpkgs;
+        n.flake = self.inputs.nixpkgs;
+        nixpkgs.flake = self.inputs.nixpkgs;
       };
     };
 

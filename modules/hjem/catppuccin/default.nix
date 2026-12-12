@@ -1,8 +1,8 @@
 {
-  inputs,
   lib,
   osConfig,
   pkgs,
+  self,
   ...
 }: let
   inherit (lib.filesystem) listFilesRecursive;
@@ -15,7 +15,7 @@
   osCfg = osConfig.catppuccin;
 in {
   imports = [
-    (importApply (inputs.catppuccin + "/modules/global.nix") {
+    (importApply (self.inputs.catppuccin + "/modules/global.nix") {
       catppuccinModules =
         (listFilesRecursive ./desktops) ++ (listFilesRecursive ./programs) ++ (listFilesRecursive ./misc);
     })

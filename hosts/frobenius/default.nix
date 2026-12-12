@@ -5,14 +5,22 @@
   ...
 }: {
   imports = [
-    ./filesystem.nix
+    ./disko.nix
     ./hardware-configuration.nix
-    ./home.nix
     ./screenpad.nix
   ];
 
   networking.hostName = "frobenius";
   system.stateVersion = "26.05";
+
+  hjem.users.stefan.imports = [./home.nix];
+
+  stefan = {
+    desktop = {
+      enable = true;
+      niri.enable = true;
+    };
+  };
 
   catppuccin = {
     enable = true;
@@ -25,9 +33,6 @@
     common.enable = true;
     desktop.enable = true;
     gaming.enable = true;
-    programs.niri.enable = true;
-
-    users.stefan.enable = true;
   };
 
   systemd = {
@@ -57,8 +62,8 @@
   };
 
   nixpkgs.config.permittedInsecurePackages = [
-    "radicle-node-1.10.3"
-    "firefox-esr-140-bin-unwrapped-140.17.0esr"
+    "radicle-node-1.10.3" # TODO: remove once radicle-node updates to 2.0
+    "firefox-esr-140-bin-unwrapped-140.17.0esr" # TODO: remove once zotero reaches v10
   ];
 
   services = {
@@ -157,21 +162,6 @@
       addNetworkInterface = false;
     };
   };
-
-  security.pam.loginLimits = [
-    {
-      domain = "@audio";
-      item = "memlock";
-      type = "-";
-      value = "unlimited";
-    }
-    {
-      domain = "@audio";
-      item = "rtprio";
-      type = "-";
-      value = "99";
-    }
-  ];
 
   boot.binfmt = {
     emulatedSystems = ["aarch64-linux"];

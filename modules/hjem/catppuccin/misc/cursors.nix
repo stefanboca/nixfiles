@@ -78,29 +78,27 @@ in {
       XCURSOR_THEME = mkDefault themeName;
       XCURSOR_SIZE = mkDefault cfg.size;
     };
+
+    misc.dconf = mkIf (cfg.integrations.gtk.enable && config.misc.dconf.enable) {
+      settings."org/gnome/desktop/interface" = {
+        cursor-theme = themeName;
+        cursor-size = mkInt32 cfg.size;
+      };
+      locks = [
+        "org/gnome/desktop/interface/cursor-theme"
+        "org/gnome/desktop/interface/cursor-size"
+      ];
+    };
+
     rum = {
       misc.gtk.settings = mkIf (cfg.integrations.gtk.enable && config.rum.misc.gtk.enable) {
         cursor-theme-name = themeName;
         cursor-theme-size = cfg.size;
       };
 
-      misc.dconf = mkIf (cfg.integrations.gtk.enable && config.rum.misc.dconf.enable) {
-        settings."org/gnome/desktop/interface" = {
-          cursor-theme = themeName;
-          cursor-size = mkInt32 cfg.size;
-        };
-        locks = [
-          "org/gnome/desktop/interface/cursor-theme"
-          "org/gnome/desktop/interface/cursor-size"
-        ];
-      };
-
-      desktops.niri.config = mkIf (cfg.integrations.niri.enable && config.rum.desktops.niri.enable) (mkBefore
-        # kdl
-        ''
-          include "${niriConfigFile}"
-
-        '');
+      desktops.niri.config = mkIf (cfg.integrations.niri.enable && config.rum.desktops.niri.enable) (mkBefore ''
+        include "${niriConfigFile}"
+      '');
     };
   };
 }

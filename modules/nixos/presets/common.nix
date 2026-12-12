@@ -14,10 +14,7 @@ in {
   };
 
   config = mkIf cfg.enable {
-    presets = {
-      fonts.enable = true;
-      minimal.enable = true;
-    };
+    presets.minimal.enable = true;
 
     environment = {
       sessionVariables.NIX_LD_LIBRARY_PATH = mkForce "/run/opengl-driver/lib:/run/current-system/sw/share/nix-ld/lib";

@@ -1,8 +1,8 @@
 {
-  inputs,
   lib,
   options,
   pkgs,
+  self,
   ...
 }: let
   inherit (lib.options) mkOption;
@@ -10,9 +10,9 @@
   inherit (lib.modules) importApply;
 in {
   imports = [
-    (importApply (inputs.catppuccin + "/modules/global.nix") {
+    (importApply (self.inputs.catppuccin + "/modules/global.nix") {
       catppuccinModules =
-        [./limine.nix ./tty.nix] ++ (map (m: inputs.catppuccin + "/modules/nixos/${m}.nix") ["plymouth" "sddm"]);
+        [./limine.nix ./tty.nix] ++ (map (m: self.inputs.catppuccin + "/modules/nixos/${m}.nix") ["plymouth" "sddm"]);
     })
   ];
 
