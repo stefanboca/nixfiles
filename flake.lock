@@ -586,12 +586,13 @@
       }
     },
     "secrets": {
+      "flake": false,
       "locked": {
-        "lastModified": 1797113854,
-        "narHash": "sha256-uLBOf4bfha6m3NmowPani4eQOAuEnO8MIJYVscRQdqI=",
+        "lastModified": 1797121117,
+        "narHash": "sha256-SwmQxhRiT2jkkCQMx45U3JAhXbdEWZ4kUcNRf70Ojzw=",
         "ref": "refs/heads/main",
-        "rev": "5ef454d3ce19599046abd492c8f260d67381b4a6",
-        "revCount": 36,
+        "rev": "09e2fd0e814a483baed3a4684067b3cf9ad09e54",
+        "revCount": 39,
         "type": "git",
         "url": "https://github.com/stefanboca/nixfiles-secrets"
       },

@@ -8,6 +8,7 @@
     ./disko.nix
     ./hardware-configuration.nix
     ./screenpad.nix
+    ./secrets.nix
   ];
 
   networking.hostName = "frobenius";

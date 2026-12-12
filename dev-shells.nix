@@ -15,17 +15,14 @@ pkgs: {
       home-manager
       nh
       nix
+      nix-secrets
       parted
       ripgrep
       sbctl
-      snv
+      vim
       # keep-sorted end
     ];
 
-    env.NIX_CONFIG = "experimental-features = nix-command flakes";
-
-    shellHook = ''
-      exec fish
-    '';
+    env.NIX_CONFIG = "extra-experimental-features = nix-command flakes pipe-operators";
   };
 }

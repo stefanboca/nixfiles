@@ -8,7 +8,6 @@
       ./frobenius
       self.nixosModules.user-stefan
 
-      self.inputs.nix-secrets.nixosModules.default
       self.inputs.disko.nixosModules.disko
       self.inputs.hjem.nixosModules.default
 

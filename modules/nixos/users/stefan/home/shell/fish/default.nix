@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  osConfig,
   pkgs,
   ...
 }: let
@@ -30,6 +31,7 @@ in {
     programs = {
       atuin = {
         enable = true;
+        # keyFile = mkIf osConfig.security.nix-secrets.enable osConfig.security.nix-secrets.secrets."users/stefan/atuin-key".path;
         flags = ["--disable-up-arrow"];
         settings = {
           ctrl_n_shortcuts = true;

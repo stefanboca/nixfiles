@@ -9,6 +9,14 @@ self: {
     spicePkgs = import (self.inputs.spicetify-nix + "/pkgs") final;
   };
 
+  nix-secrets = final: _prev: {
+    nix-secrets-unwrapped = final.callPackage (self.inputs.nix-secrets + "/packages/nix-secrets-unwrapped.nix") {};
+    nix-secrets-activate-unwrapped = final.callPackage (self.inputs.nix-secrets + "/packages/nix-secrets-activate-unwrapped.nix") {};
+
+    nix-secrets = final.callPackage (self.inputs.nix-secrets + "/packages/nix-secrets.nix") {};
+    nix-secrets-activate = final.callPackage (self.inputs.nix-secrets + "/packages/nix-secrets-activate.nix") {};
+  };
+
   # keep-sorted start
   blink-cmp = self.inputs.snv.inputs.blink-cmp.overlays.default;
   blink-lib = self.inputs.snv.inputs.blink-lib.overlays.default;
