@@ -162,6 +162,7 @@ in {
         ''
           *.scratch
           *.scratch.*
+          .tmp
         '';
       settings = {
         user = {
