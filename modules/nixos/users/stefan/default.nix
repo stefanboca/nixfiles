@@ -41,7 +41,6 @@
     };
 
     secrets = {
-      "users/stefan/smbcredentials".recipients = ["stefan"];
       "users/stefan/atuin-key" = {
         owner = "stefan";
         recipients = ["stefan"];
