@@ -84,10 +84,6 @@ in {
         cursor-theme = themeName;
         cursor-size = mkInt32 cfg.size;
       };
-      locks = [
-        "org/gnome/desktop/interface/cursor-theme"
-        "org/gnome/desktop/interface/cursor-size"
-      ];
     };
 
     rum = {

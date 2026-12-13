@@ -4,55 +4,39 @@
   pkgs,
   ...
 }: let
-  inherit (lib.attrsets) getBin mapAttrsToList;
   inherit (lib.generators) toDconfINI;
-  inherit (lib.lists) flatten;
-  inherit (lib.strings) concatStringsSep;
+  inherit (lib.meta) getExe;
   inherit (lib.modules) mkIf;
   inherit (lib.options) mkEnableOption mkOption;
-  inherit (lib.types) attrs bool listOf str;
-
-  mkAllLocks = settings:
-    flatten (mapAttrsToList (k: v: mapAttrsToList (k': _: "/${k}/${k'}") v) settings);
-
-  keyfile = pkgs.writeTextDir "dconf-keyfiles" (toDconfINI cfg.settings);
-  locks = pkgs.writeTextDir "locks/dconf-locks" (
-    concatStringsSep "\n" (
-      if cfg.lockAll
-      then mkAllLocks cfg.settings
-      else cfg.locks
-    )
-  );
-
-  keyfileDir = pkgs.symlinkJoin {
-    name = "hjem-generated-dconf-keyfiles";
-    paths = [keyfile locks];
-  };
-
-  dconfDb = pkgs.runCommand "dconf-db" {nativeBuildInputs = [(getBin pkgs.dconf)];} "dconf compile $out ${keyfileDir}";
+  inherit (lib.types) attrs;
 
   cfg = config.misc.dconf;
+  settingsFile = pkgs.writeText "hjem-dconf-settings.ini" (toDconfINI cfg.settings);
 in {
   options.misc.dconf = {
-    enable = mkEnableOption "dconf";
+    enable = mkEnableOption "loading dconf settings into the user database";
 
     settings = mkOption {
       type = attrs;
       default = {};
-    };
-
-    locks = mkOption {
-      type = listOf str;
-      default = [];
-    };
-
-    lockAll = mkOption {
-      type = bool;
-      default = false;
+      description = "dconf values to apply when the user service starts.";
     };
   };
 
-  config = mkIf cfg.enable {
-    xdg.config.files."dconf/hjem" = {source = dconfDb;};
+  config = mkIf (cfg.enable && cfg.settings != {}) {
+    systemd.services.hjem-dconf = {
+      description = "Apply Hjem dconf settings";
+      wantedBy = ["default.target"];
+      requires = ["dbus.socket"];
+      after = ["dbus.socket"];
+      restartTriggers = [settingsFile];
+
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        ExecStart = "${getExe pkgs.dconf} load /";
+        StandardInput = "file:${settingsFile}";
+      };
+    };
   };
 }

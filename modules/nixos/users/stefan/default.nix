@@ -6,7 +6,6 @@
 }: {
   imports = [
     self.nixosModules.catppuccin
-    self.nixosModules.extensions
     self.nixosModules.presets
     self.inputs.nix-secrets.nixosModules.default
     ./desktop

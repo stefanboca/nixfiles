@@ -18,7 +18,7 @@ in {
     enable = mkEnableOption "stefan's desktop-related things";
   };
 
-  config =
-    mkIf config.stefan.desktop.enable {
-    };
+  config = mkIf config.stefan.desktop.enable {
+    programs.dconf.enable = true;
+  };
 }

@@ -135,12 +135,6 @@
       enable = true;
       package = pkgs.wireshark;
     };
-    dconf = {
-      enable = true;
-      profiles.user = {
-        userDbs = ["user" "hjem"];
-      };
-    };
     zoom-us = {
       enable = true;
       package = pkgs.zoom-us.override {

@@ -102,10 +102,7 @@ in {
     # keep-sorted end
   ];
 
-  misc.dconf = {
-    settings."org/gnome/desktop/peripherals/touchscreens/04f3:2f2a".output = ["BOE" "0x0a8d" "0x00000000"];
-    locks = ["org/gnome/desktop/peripherals/touchscreens/04f3:2f2a/output"];
-  };
+  misc.dconf.settings."org/gnome/desktop/peripherals/touchscreens/04f3:2f2a".output = ["BOE" "0x0a8d" "0x00000000"];
 
   services = {
     rbw = {

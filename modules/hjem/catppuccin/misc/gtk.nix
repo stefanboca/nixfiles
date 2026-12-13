@@ -29,9 +29,6 @@ in {
 
     rum.misc.gtk.settings.icon-theme-name = themeName;
 
-    misc.dconf = mkIf config.misc.dconf.enable {
-      settings."org/gnome/desktop/interface".icon-theme = themeName;
-      locks = ["org/gnome/desktop/interface/icon-theme"];
-    };
+    misc.dconf.settings."org/gnome/desktop/interface".icon-theme = mkIf config.misc.dconf.enable themeName;
   };
 }
