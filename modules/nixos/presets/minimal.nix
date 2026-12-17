@@ -96,15 +96,7 @@ in {
         enableUserSlices = true;
         settings.OOM.DefaultMemoryPressureLimit = "90%";
       };
-      services = {
-        NetworkManager-wait-online.enable = false;
-        # needed for kmscon to pick up services.xserver.xkb.extraLayouts
-        # TODO: upstream?
-        "kmsconvt@".serviceConfig.Environment =
-          lib.mkIf
-          (config.services.kmscon.useXkbConfig && config.environment.sessionVariables ? XKB_CONFIG_ROOT)
-          ["XKB_CONFIG_ROOT=${config.environment.sessionVariables.XKB_CONFIG_ROOT}"];
-      };
+      services.NetworkManager-wait-online.enable = false;
     };
 
     services = {

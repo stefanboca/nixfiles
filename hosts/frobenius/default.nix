@@ -37,9 +37,6 @@
   };
 
   systemd = {
-    services.tor.wantedBy = lib.mkForce [];
-    targets.postgresql.wantedBy = lib.mkForce [];
-
     user.services."app-com.mitchellh.ghostty" = {
       overrideStrategy = "asDropin";
       enableDefaultPath = false;
@@ -55,47 +52,25 @@
   environment = {
     etc = {
       # emulate services.xserver.exportConfiguration = true without services.xserver.enable = true
+      # loginctl needs this because SYSTEMD_XKB_DIRECTORY is set to /etc/X11/xkb
       "X11/xkb".source = "${config.services.xserver.xkb.dir}";
-    };
-    sessionVariables = {
-      XKB_CONFIG_ROOT = lib.mkForce "/etc/X11/xkb";
     };
   };
 
   nixpkgs.config.permittedInsecurePackages = [
     "radicle-node-1.10.3" # TODO: remove once radicle-node updates to 2.0
-    "firefox-esr-140-bin-unwrapped-140.17.0esr" # TODO: remove once zotero reaches v10
+    "firefox-esr-140-bin-unwrapped-140.17.0esr" # TODO: remove once zotero reaches v11
   ];
 
   services = {
     avahi.enable = true;
-    postgresql = {
-      enable = true;
-      enableJIT = true;
-      ensureUsers = [
-        {
-          name = "stefan";
-          ensureClauses.superuser = true;
-        }
-      ];
-    };
-    tor = {
-      enable = true;
-      client.enable = true;
-      relay.onionServices.radicle = {
-        map = [8776];
-      };
-    };
     displayManager.sddm = {
       enable = true;
       wayland.enable = true;
     };
     printing = {
       enable = true;
-      drivers = with pkgs; [
-        cnijfilter2
-        epson-escpr2
-      ];
+      drivers = with pkgs; [epson-escpr2];
       webInterface = false; # this enabled prevents prevents exit on idle. use system-config-printer instead.
     };
     xserver.xkb = {
@@ -133,13 +108,7 @@
     nh.flake = "/home/stefan/src/nixfiles";
     wireshark = {
       enable = true;
-      package = pkgs.wireshark;
-    };
-    zoom-us = {
-      enable = true;
-      package = pkgs.zoom-us.override {
-        gnomeXdgDesktopPortalSupport = true;
-      };
+      package = pkgs.wireshark; # the default is wireshark-cli
     };
   };
 
@@ -147,10 +116,6 @@
 
   virtualisation = {
     podman.enable = true;
-    waydroid = {
-      enable = true;
-      package = pkgs.waydroid-nftables;
-    };
     virtualbox.host = {
       enable = true;
       enableKvm = true;
