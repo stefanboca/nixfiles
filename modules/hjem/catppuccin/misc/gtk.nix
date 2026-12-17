@@ -13,7 +13,7 @@
     if cfg.icon.flavor == "latte"
     then "Light"
     else "Dark";
-  themeName = "Papairus-${polarity}";
+  themeName = "Papirus-${polarity}";
 
   cfg = config.catppuccin.misc.gtk;
 in {

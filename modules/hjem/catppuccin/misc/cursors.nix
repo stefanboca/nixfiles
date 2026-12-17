@@ -7,18 +7,19 @@
   inherit (catppuccinLib) mkCatppuccinOption;
   inherit (catppuccinLib.types) accent;
   inherit (lib.gvariant) mkInt32;
-  inherit (lib.modules) mkBefore mkDefault mkIf;
+  inherit (lib.modules) mkBefore mkIf;
   inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib.strings) toSentenceCase;
   inherit (lib.types) enum int mergeTypes;
 
-  source = config.catppuccin.sources.cursors;
+  cursorPackage = config.catppuccin.sources.cursors.${cfg.flavor + toSentenceCase cfg.accent};
 
   themeName = "catppuccin-${cfg.flavor}-${cfg.accent}-cursors";
 
   # "dark" and "light" can be used alongside the regular accents
   cursorAccentType = mergeTypes accent (enum ["dark" "light"]);
 
-  defaultIndexThemePackage = pkgs.writeTextFile {
+  indexTheme = pkgs.writeTextFile {
     name = "index.theme";
     destination = "/share/icons/default/index.theme";
     # Set name in icons theme, for compatibility with AwesomeWM etc. See:
@@ -58,7 +59,7 @@ in {
 
       size = mkOption {
         type = int;
-        default = 32;
+        default = 24;
         example = 64;
         description = "The cursor size.";
       };
@@ -70,14 +71,7 @@ in {
     };
 
   config = mkIf cfg.enable {
-    packages = [source defaultIndexThemePackage];
-
-    environment.sessionVariables = {
-      # set these even in niri (which sets them automatically), in order for them to get picked up by ghostty.
-      # this is because ghostty doesn't pick up any environment configured in niri, due to being run under dbus.
-      XCURSOR_THEME = mkDefault themeName;
-      XCURSOR_SIZE = mkDefault cfg.size;
-    };
+    packages = [cursorPackage indexTheme];
 
     misc.dconf = mkIf (cfg.integrations.gtk.enable && config.misc.dconf.enable) {
       settings."org/gnome/desktop/interface" = {
