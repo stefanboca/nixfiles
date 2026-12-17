@@ -9,13 +9,13 @@
     pkgs.writeText "niri-laptop.kdl"
     # kdl
     ''
-      output "eDP-1" {
+      output "Samsung Display Corp. 0x4190 Unknown" {
         scale 1.25
         focus-at-startup
         position x=0 y=0
         mode "2800x1800@120.001"
       }
-      output "DP-1" {
+      output "BOE 0x0A8D Unknown" {
         scale 1.25
         position x=0 y=1440
         mode "2880x864@60.008"
@@ -23,10 +23,10 @@
       }
       input {
         tablet {
-          map-to-output "eDP-1"
+          map-to-output "Samsung Display Corp. 0x4190 Unknown"
         }
         touch {
-          map-to-output "eDP-1"
+          map-to-output "Samsung Display Corp. 0x4190 Unknown"
         }
       }
     '';
