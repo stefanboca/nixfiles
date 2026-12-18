@@ -12,7 +12,8 @@ in {
   imports = [
     (importApply (self.inputs.catppuccin + "/modules/global.nix") {
       catppuccinModules =
-        [./limine.nix ./tty.nix] ++ (map (m: self.inputs.catppuccin + "/modules/nixos/${m}.nix") ["plymouth" "sddm"]);
+        [./limine.nix ./tty.nix]
+        ++ (["plymouth" "sddm"] |> map (m: self.inputs.catppuccin + "/modules/nixos/${m}.nix"));
     })
   ];
 
