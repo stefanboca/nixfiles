@@ -23,6 +23,7 @@ in {
       gtk-tabs-location = "bottom";
       palette-generate = true;
       palette-harmonious = true;
+      quick-terminal-screen = "mouse";
       quit-after-last-window-closed = true;
       quit-after-last-window-closed-delay = "5m";
       scrollback-limit = 512 * 1024 * 1024; # 512 MB
