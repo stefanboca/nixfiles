@@ -330,7 +330,6 @@ in {
             settings.enabled = true;
             sponsor.enabled = false;
           };
-          # keep-sorted end
         };
       };
     };

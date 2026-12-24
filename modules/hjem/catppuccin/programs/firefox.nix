@@ -10,7 +10,9 @@
   inherit (lib.options) mkOption;
   inherit (lib.types) attrsOf submodule;
 
-  mkProfileOptions = {enableDefault ? null}:
+  mkProfileOptions = {
+    enableDefault ? null,
+  }:
     mkCatppuccinOption (
       {
         name = "firefox";

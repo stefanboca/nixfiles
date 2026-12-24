@@ -5,7 +5,7 @@
   gitMinimal,
   nix-update-script,
 }:
-buildGoModule (finalAttrs: {
+buildGoModule {
   pname = "git-credential-tangled";
   version = "0-unstable-2026-11-05";
 
@@ -32,4 +32,4 @@ buildGoModule (finalAttrs: {
     # license = lib.licenses.;
     mainProgram = "git-credential-tangled";
   };
-})
+}
