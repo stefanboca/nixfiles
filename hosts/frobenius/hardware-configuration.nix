@@ -16,12 +16,13 @@
     initrd.kernelModules = [];
 
     kernelParams = [
-      # keep-sorted start
       "zswap.compressor=zstd"
       "zswap.enabled=1" # enables zswap
       "zswap.max_pool_percent=50" # maximum percentage of RAM that zswap is allowed to use
       "zswap.shrinker_enabled=1" # whether to shrink the pool proactively on high memory pressure
-      # keep-sorted end
+
+      "xe.force_probe=a7a0"
+      "i915.force_probe=!a7a0"
     ];
 
     kernelPackages = pkgs.linuxPackages_latest;
